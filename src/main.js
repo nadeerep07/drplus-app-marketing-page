@@ -1,5 +1,5 @@
 import './styles.css'
-import { renderPhoneFrame, renderPhoneScreen, renderScreenshotFrame } from './appScreens.js'
+import { renderHomeScreenshotFrame, renderPhoneFrame, renderPhoneScreen, renderScreenshotFrame } from './appScreens.js'
 
 const menuButton = document.querySelector('#menu-button')
 const mobileMenu = document.querySelector('#mobile-menu')
@@ -82,7 +82,7 @@ if (heroStage && heroMount) {
 const featuresPhones = document.querySelector('#features-phones')
 if (featuresPhones) {
   featuresPhones.innerHTML = [
-    renderScreenshotFrame('/assets/screens/app-services-feed.jpg', 'DrPlus Services feed showing Popular Services and Recommended packages'),
+    renderHomeScreenshotFrame('DrPlus Home screen showing header banner, Popular Services, and Recommended packages'),
     renderScreenshotFrame('/assets/screens/app-service-detail.jpg', 'DrPlus Vitamin C IV service detail screen with upfront AED pricing and 25 min arrival'),
     renderScreenshotFrame('/assets/screens/app-profile-hub.jpg', 'DrPlus Profile hub showing Gold Member points, Reports, and My Bookings'),
   ].join('')

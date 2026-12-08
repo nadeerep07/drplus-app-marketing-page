@@ -22,7 +22,7 @@ function renderStatusBar() {
 
 function renderFloatingNav(activeTab) {
   const tabs = [
-    { key: 'home', label: 'Services', icon: icons.navHome },
+    { key: 'home', label: 'Home', icon: icons.navHome },
     { key: 'detail', label: 'Details', icon: icons.navDetail },
     { key: 'book', label: 'Book', icon: icons.navBook },
     { key: 'profile', label: 'Profile', icon: icons.navProfile },
@@ -45,6 +45,25 @@ function renderFloatingNav(activeTab) {
         ${items}
       </div>
       <div class="mx-auto mt-1.5 h-[3.5px] w-24 rounded-full bg-[#1a1520]/20"></div>
+    </div>
+  `
+}
+
+function homeScreenBody() {
+  return `
+    <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar bg-white">
+      <div class="relative h-[138px] overflow-hidden bg-[#fff6f7]">
+        <img src="/assets/search_screen_header_image_light.png" alt="" class="absolute inset-0 h-full w-full object-cover object-[76%_center]">
+        <div class="absolute inset-0 bg-gradient-to-r from-white/90 via-white/40 to-transparent"></div>
+        <div class="relative flex h-full flex-col justify-center px-4 pt-6">
+          <p class="text-[9.5px] font-semibold text-[#4b5563]">Good Afternoon,</p>
+          <p class="mt-0.5 text-[22px] font-black leading-none tracking-[-0.04em] text-[#0f1b35]">DrPlus</p>
+          <p class="mt-1 text-[8.5px] font-medium text-[#4b5563]">Your health, our priority</p>
+        </div>
+      </div>
+      <div class="relative z-10 -mt-3 overflow-hidden">
+        <img src="/assets/screens/app-services-feed.jpg" alt="DrPlus app Popular Services and Services for You screen" class="block w-full h-auto -mt-[8%]">
+      </div>
     </div>
   `
 }
@@ -177,7 +196,7 @@ function bookingsBody() {
 const interactiveScreens = {
   home: {
     tab: 'home',
-    render: () => screenshotBody('/assets/screens/app-services-feed.jpg', 'DrPlus app Popular Services and Services for You screen'),
+    render: () => homeScreenBody(),
   },
   detail: {
     tab: 'detail',
@@ -225,6 +244,16 @@ function wrapInHardwareShell(innerHtml, ariaLabel) {
 
 export function renderPhoneFrame(screenKey, { ariaLabel = 'Interactive DrPlus mobile app preview' } = {}) {
   return wrapInHardwareShell(renderPhoneScreen(screenKey), ariaLabel)
+}
+
+export function renderHomeScreenshotFrame(alt = 'DrPlus Home screen with header, Popular Services, and Recommended packages') {
+  const inner = `
+    <div class="dynamic-island"><span class="dynamic-island-lens"></span></div>
+    ${renderStatusBar()}
+    ${homeScreenBody()}
+    <div class="pointer-events-none absolute bottom-1.5 left-1/2 z-20 h-[3.5px] w-24 -translate-x-1/2 rounded-full bg-[#1a1520]/25"></div>
+  `
+  return wrapInHardwareShell(inner, alt)
 }
 
 export function renderScreenshotFrame(src, alt) {
